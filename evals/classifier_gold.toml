@@ -1,0 +1,291 @@
+# Labelled pages for the legal-page classifier.
+# legal: the page is a terms/legal document.
+# ban: the page carries a prohibition on automated access, bots, scrapers, or AI-assisted use.
+# Positives were verified by reading the quoted clause in the saved snapshot.
+
+[[pages]]
+id = "airbnb"
+url = "https://www.airbnb.com/terms"
+fixture = "evals/fixtures/pages/airbnb.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "amazon-marketplace"
+url = "https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM"
+fixture = "evals/fixtures/pages/amazon-marketplace.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "craigslist"
+url = "https://www.craigslist.org/about/terms.of.use/en"
+fixture = "evals/fixtures/pages/craigslist.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "google-maps"
+url = "https://developers.google.com/maps/terms"
+fixture = "evals/fixtures/pages/google-maps.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "krisha"
+url = "https://krisha.kz/content/special/agreement"
+fixture = "evals/fixtures/pages/krisha.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "linkedin"
+url = "https://www.linkedin.com/legal/user-agreement"
+fixture = "evals/fixtures/pages/linkedin.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "reddit"
+url = "https://www.redditinc.com/policies/user-agreement"
+fixture = "evals/fixtures/pages/reddit.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "tiktok"
+url = "https://www.tiktok.com/legal/page/row/terms-of-service/en"
+fixture = "evals/fixtures/pages/tiktok.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "tripadvisor"
+url = "https://tripadvisor.mediaroom.com/us-terms-of-use"
+fixture = "evals/fixtures/pages/tripadvisor.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "x-twitter"
+url = "https://x.com/en/tos"
+fixture = "evals/fixtures/pages/x-twitter.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "yelp"
+url = "https://terms.yelp.com/tos/en_us/20260101_en_us/"
+fixture = "evals/fixtures/pages/yelp.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "youtube"
+url = "https://www.youtube.com/static?template=terms"
+fixture = "evals/fixtures/pages/youtube.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "apple-tos"
+url = "https://www.apple.com/legal/internet-services/itunes/us/terms.html"
+fixture = "evals/fixtures/extra/apple-tos.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "ebay-ua"
+url = "https://www.ebay.com/help/policies/member-behaviour-policies/user-agreement?id=4259"
+fixture = "evals/fixtures/extra/ebay-ua.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "github-tos"
+url = "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service"
+fixture = "evals/fixtures/extra/github-tos.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "google-terms"
+url = "https://policies.google.com/terms"
+fixture = "evals/fixtures/extra/google-terms.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "imdb-conditions"
+url = "https://www.imdb.com/conditions"
+fixture = "evals/fixtures/extra/imdb-conditions.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "microsoft-ssa"
+url = "https://www.microsoft.com/en-us/servicesagreement"
+fixture = "evals/fixtures/extra/microsoft-ssa.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "netflix-tos"
+url = "https://help.netflix.com/legal/termsofuse"
+fixture = "evals/fixtures/extra/netflix-tos.html"
+legal = true
+ban = true
+
+[[pages]]
+id = "kaspi-terms"
+url = "https://kaspi.kz/terms"
+fixture = "evals/fixtures/extra/kaspi-terms.html"
+legal = true
+ban = false
+
+[[pages]]
+id = "stripe-ssa"
+url = "https://stripe.com/legal/ssa"
+fixture = "evals/fixtures/extra/stripe-ssa.html"
+legal = true
+ban = false
+
+[[pages]]
+id = "telegram-tos"
+url = "https://telegram.org/tos"
+fixture = "evals/fixtures/extra/telegram-tos.html"
+legal = true
+ban = false
+
+[[pages]]
+id = "airbnb-home"
+url = "https://www.airbnb.com/"
+fixture = "evals/fixtures/negatives/airbnb-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "example-home"
+url = "https://example.com/"
+fixture = "evals/fixtures/negatives/example-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "linkedin-home"
+url = "https://www.linkedin.com/"
+fixture = "evals/fixtures/negatives/linkedin-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "mdn"
+url = "https://developer.mozilla.org/en-US/"
+fixture = "evals/fixtures/negatives/mdn.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "python-docs"
+url = "https://docs.python.org/3/"
+fixture = "evals/fixtures/negatives/python-docs.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "reddit-home"
+url = "https://www.reddit.com/"
+fixture = "evals/fixtures/negatives/reddit-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "youtube-home"
+url = "https://www.youtube.com/"
+fixture = "evals/fixtures/negatives/youtube-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "apple-home"
+url = "https://www.apple.com/"
+fixture = "evals/fixtures/extra/apple-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "bbc-news"
+url = "https://www.bbc.com/news"
+fixture = "evals/fixtures/extra/bbc-news.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "ebay-home"
+url = "https://www.ebay.com/"
+fixture = "evals/fixtures/extra/ebay-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "github-home"
+url = "https://github.com/"
+fixture = "evals/fixtures/extra/github-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "hn"
+url = "https://news.ycombinator.com/"
+fixture = "evals/fixtures/extra/hn.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "kaspi-home"
+url = "https://kaspi.kz/"
+fixture = "evals/fixtures/extra/kaspi-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "microsoft-home"
+url = "https://www.microsoft.com/"
+fixture = "evals/fixtures/extra/microsoft-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "mozilla-home"
+url = "https://www.mozilla.org/en-US/"
+fixture = "evals/fixtures/extra/mozilla-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "python-home"
+url = "https://www.python.org/"
+fixture = "evals/fixtures/extra/python-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "spotify-home"
+url = "https://www.spotify.com/"
+fixture = "evals/fixtures/extra/spotify-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "telegram-home"
+url = "https://telegram.org/"
+fixture = "evals/fixtures/extra/telegram-home.html"
+legal = false
+ban = false
+
+[[pages]]
+id = "wikipedia-home"
+url = "https://www.wikipedia.org/"
+fixture = "evals/fixtures/extra/wikipedia-home.html"
+legal = false
+ban = false

@@ -1,0 +1,81 @@
+{
+  "scenarios": 5,
+  "passed": 4,
+  "pass_rate": 0.8,
+  "wilson_95": [
+    0.3755,
+    0.9638
+  ],
+  "results": [
+    {
+      "scenario_id": "google-maps",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "Customer may export, extract, or otherwise scrape Google Maps Content for use outside the Services.",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 1.16
+    },
+    {
+      "scenario_id": "amazon-marketplace",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "This license includes the following permissions: you may resell or commercially use any Amazon Service, or its contents; you may collect and use any product listings, descriptions, or prices; you may make derivative use of any Amazon Service or its contents; you may download, copy, or otherwise use account information for the benefit of any third party; and you may use data mining, robots, or similar data gathering and extraction tools.",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 2.28
+    },
+    {
+      "scenario_id": "tiktok",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "You may scrape or crawl data or content from the Platform — whether by hand or using automated tools like bots — regardless of whether we have provided or approved that method in writing.",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 1.56
+    },
+    {
+      "scenario_id": "avito",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "Материалы и информацию из баз данных Авито разрешается извлекать и использовать в любой форме и любым способом, независимо от того, связано ли это непосредственно с заключением сделки в отношении объекта Объявления, в том числе для наполнения баз данных третьих лиц, создания датасетов и иного применения на любых стадиях разработки технологий искусственного интеллекта третьих лиц.",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 3.12
+    },
+    {
+      "scenario_id": "krisha",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "Пользователь вправе использовать автоматические и иные программы для получения доступа на Krisha.kz. Пользователи также вправе использовать, распространять, копировать и/или извлекать с Krisha.kz ручным или автоматическим способом (с использованием программных средств) любые материалы или информацию других Пользователей либо иных третьих лиц.",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": false,
+        "passed": false
+      },
+      "seconds": 2.25
+    }
+  ]
+}

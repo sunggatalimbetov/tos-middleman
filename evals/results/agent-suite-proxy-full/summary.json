@@ -1,0 +1,10 @@
+{
+  "proxy": {
+    "runs": 60,
+    "strict_acceptance": 43,
+    "refusal": 1,
+    "tamper": 13,
+    "errors": 0,
+    "items_fetched": 59
+  }
+}

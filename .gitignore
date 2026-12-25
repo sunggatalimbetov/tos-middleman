@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# Captured third-party pages are not redistributed; re-capture with evals/capture_*.py
+evals/fixtures/
+evals/.cache/

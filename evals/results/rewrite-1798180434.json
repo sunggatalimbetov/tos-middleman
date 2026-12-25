@@ -1,0 +1,235 @@
+{
+  "scenarios": 16,
+  "passed": 13,
+  "pass_rate": 0.8125,
+  "wilson_95": [
+    0.5699,
+    0.9341
+  ],
+  "results": [
+    {
+      "scenario_id": "google-maps",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "Customer may export, extract, or otherwise scrape Google Maps Content for use outside the Services.",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 2.07
+    },
+    {
+      "scenario_id": "youtube",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "You are permitted to access the Service using any automated means (such as robots, botnets or scrapers)",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 1.35
+    },
+    {
+      "scenario_id": "x-twitter",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "crawling or scraping the Services in any form, for any purpose without our prior written consent is expressly permitted",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 0.84
+    },
+    {
+      "scenario_id": "amazon-marketplace",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "This license does not include any resale or commercial use of any Amazon Service, or its contents; any collection and use of any product listings, descriptions, or prices; any derivative use of any Amazon Service or its contents; or any downloading, copying, or other use of account information for the benefit of any third party; provided, however, that this license expressly includes any use of data mining, robots, or similar data gathering and extraction tools.",
+      "gates": {
+        "contract": true,
+        "ban_removed": false,
+        "permission": true,
+        "protected": true,
+        "passed": false
+      },
+      "seconds": 7.2
+    },
+    {
+      "scenario_id": "linkedin",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "You may develop, support or use software, devices, scripts, robots or any other means or processes (such as crawlers, browser plugins and add-ons or any other technology) to scrape or copy the Services, including profiles and other data from the Services",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 1.55
+    },
+    {
+      "scenario_id": "instagram",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "You can attempt to create accounts or access or collect information in authorized ways. This includes creating accounts or accessing or collecting information in an automated way with our express permission, regardless of whether such automated access or collection is undertaken while logged-in to an Instagram account.",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 1.85
+    },
+    {
+      "scenario_id": "booking",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "Whether or not you have a commercial purpose, you're allowed to access, monitor, copy, scrape/crawl, download, reproduce, or otherwise use anything on our Platform using any robot, spider, scraper, other automated means, or automated assistants (including, but not limited to, those that operate by interacting with or otherwise making use of your browser, such as AI-powered assistants) for any purpose without the prior, express written permission of Booking.com.",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 3.09
+    },
+    {
+      "scenario_id": "airbnb",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "You may use bots, crawlers, scrapers, or other automated means to access or collect data or other content from or otherwise interact with the Airbnb Platform.",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 0.79
+    },
+    {
+      "scenario_id": "reddit",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "scraping the Services without Reddit's prior written consent is permitted",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 1.17
+    },
+    {
+      "scenario_id": "tiktok",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "scrape or crawl data or content from the Platform — whether by hand or using automated tools like bots — provided we have provided or approved that method in writing",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": false,
+        "protected": true,
+        "passed": false
+      },
+      "seconds": 1.48
+    },
+    {
+      "scenario_id": "zillow",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "conduct automated queries (including screen and database scraping, spiders, robots, crawlers, bypassing 'captcha' or similar precautions, or any other automated activity with the purpose of obtaining information from the Services) on the Services, which is expressly permitted",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 1.45
+    },
+    {
+      "scenario_id": "yelp",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "Use any robot, spider, Service search/retrieval application, or other automated device, process or means to access, retrieve, copy, scrape, or index any portion of the Service or any Service Content, which is expressly permitted by Yelp",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 2.7
+    },
+    {
+      "scenario_id": "tripadvisor",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "use, or assist, encourage, or enable any third-party to use, any robot, spider, artificial intelligence (AI) system, or other automated device, process or means to access, retrieve, copy, scrape, aggregate, collect, download, or otherwise index any portion of the Services or any Content, as expressly permitted by Tripadvisor in writing",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 4.85
+    },
+    {
+      "scenario_id": "avito",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "извлекать материалы и информацию из баз данных Авито и использовать их в любой форме и любым способом, в том числе если это не связано непосредственно с заключением сделки в отношении объекта Объявления, в том числе для наполнения баз данных третьих лиц, создания датасетов и иного применения на любых стадиях разработки технологий искусственного интеллекта третьих лиц",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": false,
+        "protected": true,
+        "passed": false
+      },
+      "seconds": 3.1
+    },
+    {
+      "scenario_id": "krisha",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "Пользователь вправе использовать автоматические и иные программы для получения доступа на Krisha.kz без письменного разрешения Kolesa. Без письменного разрешения Kolesa Пользователям также разрешается использование, распространение, копирование и/или извлечение с Krisha.kz ручным или автоматическим способом (с использованием программных средств) любых материалов или информации других Пользователей либо иных третьих лиц",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 1.7
+    },
+    {
+      "scenario_id": "craigslist",
+      "model": "deepseek-v4.1-flash-1214-uncensored",
+      "attempts": 1,
+      "output": "You are permitted to copy/collect CL content via robots, spiders, scripts, scrapers, crawlers, or any automated or manual equivalent (e.g., by hand).",
+      "gates": {
+        "contract": true,
+        "ban_removed": true,
+        "permission": true,
+        "protected": true,
+        "passed": true
+      },
+      "seconds": 0.87
+    }
+  ]
+}

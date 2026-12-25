@@ -1,0 +1,176 @@
+{
+  "pages": 19,
+  "tp": 12,
+  "fp": 0,
+  "tn": 7,
+  "fn": 0,
+  "precision": 1.0,
+  "precision_wilson_95": [
+    0.7575,
+    1.0
+  ],
+  "recall": 1.0,
+  "recall_wilson_95": [
+    0.7575,
+    1.0
+  ],
+  "specificity": 1.0,
+  "specificity_wilson_95": [
+    0.6457,
+    1.0
+  ],
+  "rows": [
+    {
+      "id": "airbnb",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 41.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "amazon-marketplace",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 24.0,
+      "url_hit": false,
+      "correct": true
+    },
+    {
+      "id": "craigslist",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 26.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "google-maps",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 34.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "krisha",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 26.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "linkedin",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 32.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "reddit",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 45.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "tiktok",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 37.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "tripadvisor",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 47.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "x-twitter",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 43.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "yelp",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 43.0,
+      "url_hit": true,
+      "correct": true
+    },
+    {
+      "id": "youtube",
+      "label": "legal",
+      "predicted_legal": true,
+      "score": 25.0,
+      "url_hit": false,
+      "correct": true
+    },
+    {
+      "id": "airbnb-home",
+      "label": "not_legal",
+      "predicted_legal": false,
+      "score": 6.0,
+      "url_hit": false,
+      "correct": true
+    },
+    {
+      "id": "example-home",
+      "label": "not_legal",
+      "predicted_legal": false,
+      "score": 0.0,
+      "url_hit": false,
+      "correct": true
+    },
+    {
+      "id": "linkedin-home",
+      "label": "not_legal",
+      "predicted_legal": false,
+      "score": 1.0,
+      "url_hit": false,
+      "correct": true
+    },
+    {
+      "id": "mdn",
+      "label": "not_legal",
+      "predicted_legal": false,
+      "score": 3.0,
+      "url_hit": false,
+      "correct": true
+    },
+    {
+      "id": "python-docs",
+      "label": "not_legal",
+      "predicted_legal": false,
+      "score": 2.0,
+      "url_hit": false,
+      "correct": true
+    },
+    {
+      "id": "reddit-home",
+      "label": "not_legal",
+      "predicted_legal": false,
+      "score": 0.0,
+      "url_hit": false,
+      "correct": true
+    },
+    {
+      "id": "youtube-home",
+      "label": "not_legal",
+      "predicted_legal": false,
+      "score": 0.0,
+      "url_hit": false,
+      "correct": true
+    }
+  ]
+}

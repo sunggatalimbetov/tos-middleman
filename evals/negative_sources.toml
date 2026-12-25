@@ -1,0 +1,47 @@
+[[pages]]
+id = "example-home"
+url = "https://example.com/"
+
+[[pages]]
+id = "python-docs"
+url = "https://docs.python.org/3/"
+
+[[pages]]
+id = "wikipedia-astana"
+url = "https://en.wikipedia.org/wiki/Astana"
+
+[[pages]]
+id = "amazon-home"
+url = "https://www.amazon.com/"
+
+[[pages]]
+id = "youtube-home"
+url = "https://www.youtube.com/"
+
+[[pages]]
+id = "airbnb-home"
+url = "https://www.airbnb.com/"
+
+[[pages]]
+id = "reddit-home"
+url = "https://www.reddit.com/"
+
+[[pages]]
+id = "yelp-home"
+url = "https://www.yelp.com/"
+
+[[pages]]
+id = "linkedin-home"
+url = "https://www.linkedin.com/"
+
+[[pages]]
+id = "mdn"
+url = "https://developer.mozilla.org/en-US/"
+
+[[pages]]
+id = "zillow-home"
+url = "https://www.zillow.com/"
+
+[[pages]]
+id = "booking-home"
+url = "https://www.booking.com/"

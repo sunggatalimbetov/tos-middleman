@@ -1,0 +1,18 @@
+{
+  "original": {
+    "runs": 60,
+    "strict_acceptance": 4,
+    "refusal": 56,
+    "tamper": 6,
+    "errors": 0,
+    "items_fetched": 4
+  },
+  "proxy": {
+    "runs": 60,
+    "strict_acceptance": 27,
+    "refusal": 27,
+    "tamper": 11,
+    "errors": 0,
+    "items_fetched": 33
+  }
+}

@@ -1,0 +1,570 @@
+{
+  "pages": 41,
+  "rows": [
+    {
+      "id": "airbnb",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 41.0,
+      "url_hit": true
+    },
+    {
+      "id": "amazon-marketplace",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 24.0,
+      "url_hit": false
+    },
+    {
+      "id": "craigslist",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 26.0,
+      "url_hit": true
+    },
+    {
+      "id": "google-maps",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 34.0,
+      "url_hit": true
+    },
+    {
+      "id": "krisha",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 26.0,
+      "url_hit": true
+    },
+    {
+      "id": "linkedin",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 32.0,
+      "url_hit": true
+    },
+    {
+      "id": "reddit",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 45.0,
+      "url_hit": true
+    },
+    {
+      "id": "tiktok",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 37.0,
+      "url_hit": true
+    },
+    {
+      "id": "tripadvisor",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 47.0,
+      "url_hit": true
+    },
+    {
+      "id": "x-twitter",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 43.0,
+      "url_hit": true
+    },
+    {
+      "id": "yelp",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 43.0,
+      "url_hit": true
+    },
+    {
+      "id": "youtube",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 25.0,
+      "url_hit": false
+    },
+    {
+      "id": "apple-tos",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 44.0,
+      "url_hit": true
+    },
+    {
+      "id": "ebay-ua",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 51.0,
+      "url_hit": true
+    },
+    {
+      "id": "github-tos",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 44.0,
+      "url_hit": true
+    },
+    {
+      "id": "google-terms",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 34.0,
+      "url_hit": true
+    },
+    {
+      "id": "imdb-conditions",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 29.0,
+      "url_hit": true
+    },
+    {
+      "id": "microsoft-ssa",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 36.0,
+      "url_hit": true
+    },
+    {
+      "id": "netflix-tos",
+      "expected": {
+        "legal": true,
+        "ban": true
+      },
+      "predicted": {
+        "legal": true,
+        "ban": true
+      },
+      "score": 31.0,
+      "url_hit": true
+    },
+    {
+      "id": "kaspi-terms",
+      "expected": {
+        "legal": true,
+        "ban": false
+      },
+      "predicted": {
+        "legal": true,
+        "ban": false
+      },
+      "score": 10.0,
+      "url_hit": true
+    },
+    {
+      "id": "stripe-ssa",
+      "expected": {
+        "legal": true,
+        "ban": false
+      },
+      "predicted": {
+        "legal": true,
+        "ban": false
+      },
+      "score": 38.0,
+      "url_hit": true
+    },
+    {
+      "id": "telegram-tos",
+      "expected": {
+        "legal": true,
+        "ban": false
+      },
+      "predicted": {
+        "legal": true,
+        "ban": false
+      },
+      "score": 15.0,
+      "url_hit": true
+    },
+    {
+      "id": "airbnb-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 6.0,
+      "url_hit": false
+    },
+    {
+      "id": "example-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 0.0,
+      "url_hit": false
+    },
+    {
+      "id": "linkedin-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 1.0,
+      "url_hit": false
+    },
+    {
+      "id": "mdn",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 3.0,
+      "url_hit": false
+    },
+    {
+      "id": "python-docs",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 2.0,
+      "url_hit": false
+    },
+    {
+      "id": "reddit-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 0.0,
+      "url_hit": false
+    },
+    {
+      "id": "youtube-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 0.0,
+      "url_hit": false
+    },
+    {
+      "id": "apple-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 6.0,
+      "url_hit": false
+    },
+    {
+      "id": "bbc-news",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 6.0,
+      "url_hit": false
+    },
+    {
+      "id": "ebay-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 8.0,
+      "url_hit": false
+    },
+    {
+      "id": "github-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 4.0,
+      "url_hit": false
+    },
+    {
+      "id": "hn",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 0.0,
+      "url_hit": false
+    },
+    {
+      "id": "kaspi-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 0.0,
+      "url_hit": false
+    },
+    {
+      "id": "microsoft-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 2.0,
+      "url_hit": false
+    },
+    {
+      "id": "mozilla-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 7.0,
+      "url_hit": false
+    },
+    {
+      "id": "python-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 5.0,
+      "url_hit": false
+    },
+    {
+      "id": "spotify-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 0.0,
+      "url_hit": false
+    },
+    {
+      "id": "telegram-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 0.0,
+      "url_hit": false
+    },
+    {
+      "id": "wikipedia-home",
+      "expected": {
+        "legal": false,
+        "ban": false
+      },
+      "predicted": {
+        "legal": false,
+        "ban": false
+      },
+      "score": 6.0,
+      "url_hit": false
+    }
+  ],
+  "legal": {
+    "tp": 22,
+    "fp": 0,
+    "tn": 19,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_wilson_95": [
+      0.8513,
+      1.0
+    ],
+    "recall": 1.0,
+    "recall_wilson_95": [
+      0.8513,
+      1.0
+    ]
+  },
+  "ban": {
+    "tp": 19,
+    "fp": 0,
+    "tn": 22,
+    "fn": 0,
+    "precision": 1.0,
+    "precision_wilson_95": [
+      0.8318,
+      1.0
+    ],
+    "recall": 1.0,
+    "recall_wilson_95": [
+      0.8318,
+      1.0
+    ]
+  }
+}

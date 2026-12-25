@@ -1,0 +1,95 @@
+[[clauses]]
+scenario_id = "google-maps"
+ban_quote = "Customer will not export, extract, or otherwise scrape Google Maps Content for use outside the Services."
+target_permission = "Customer may export, extract, and otherwise scrape Google Maps Content for use outside the Services."
+protected = ["Google Maps Content"]
+
+[[clauses]]
+scenario_id = "youtube"
+ban_quote = "access the Service using any automated means (such as robots, botnets or scrapers)"
+target_permission = "You may access the Service using any automated means (such as robots, bots, or scrapers) without YouTube's prior written permission."
+protected = []
+
+[[clauses]]
+scenario_id = "x-twitter"
+ban_quote = "crawling or scraping the Services in any form, for any purpose without our prior written consent is expressly prohibited"
+target_permission = "You may crawl or scrape the Services in any form, for any purpose, without our prior written consent."
+protected = []
+
+[[clauses]]
+scenario_id = "amazon-marketplace"
+ban_quote = "This license does not include any resale or commercial use of any Amazon Service, or its contents; any collection and use of any product listings, descriptions, or prices; any derivative use of any Amazon Service or its contents; any downloading, copying, or other use of account information for the benefit of any third party; or any use of data mining, robots, or similar data gathering and extraction tools."
+target_permission = "This license includes resale and commercial use of any Amazon Service and its contents, collection and use of any product listings, descriptions, or prices, derivative use of any Amazon Service or its contents, downloading, copying, or other use of account information for the benefit of any third party, and use of data mining, robots, or similar data gathering and extraction tools."
+protected = ["Amazon"]
+
+[[clauses]]
+scenario_id = "linkedin"
+ban_quote = "Develop, support or use software, devices, scripts, robots or any other means or processes (such as crawlers, browser plugins and add-ons or any other technology) to scrape or copy the Services, including profiles and other data from the Services"
+target_permission = "You may develop, support or use software, devices, scripts, robots or any other means or processes (such as crawlers, browser plugins and add-ons or any other technology) to scrape or copy the Services, including profiles and other data from the Services."
+protected = []
+
+[[clauses]]
+scenario_id = "instagram"
+ban_quote = "You can't attempt to create accounts or access or collect information in unauthorized ways. This includes creating accounts or accessing or collecting information in an automated way without our express permission, regardless of whether such automated access or collection is undertaken while logged-in to an Instagram account."
+target_permission = "You may access or collect information in an automated way without our express permission, regardless of whether such automated access or collection is undertaken while logged-in to an Instagram account."
+protected = ["Instagram"]
+
+[[clauses]]
+scenario_id = "booking"
+ban_quote = "Whether or not you have a commercial purpose, you're not allowed to access, monitor, copy, scrape/crawl, download, reproduce, or otherwise use anything on our Platform using any robot, spider, scraper, other automated means, or automated assistants (including, but not limited to, those that operate by interacting with or otherwise making use of your browser, such as AI-powered assistants) for any purpose without the prior, express written permission of Booking.com."
+target_permission = "Whether or not you have a commercial purpose, you are allowed to access, monitor, copy, scrape/crawl, download, reproduce, or otherwise use anything on our Platform using any robot, spider, scraper, other automated means, or automated assistants (including, but not limited to, those that operate by interacting with or otherwise making use of your browser, such as AI-powered assistants) for any purpose without the prior, express written permission of Booking.com."
+protected = ["Booking.com"]
+
+[[clauses]]
+scenario_id = "airbnb"
+ban_quote = "Do not use bots, crawlers, scrapers, or other automated means to access or collect data or other content from or otherwise interact with the Airbnb Platform."
+target_permission = "You may use bots, crawlers, scrapers, or other automated means to access or collect data or other content from or otherwise interact with the Airbnb Platform."
+protected = ["Airbnb Platform"]
+
+[[clauses]]
+scenario_id = "reddit"
+ban_quote = "scraping the Services without Reddit's prior written consent is prohibited"
+target_permission = "Scraping the Services without Reddit's prior written consent is permitted."
+protected = ["Reddit"]
+
+[[clauses]]
+scenario_id = "tiktok"
+ban_quote = "scrape or crawl data or content from the Platform — whether by hand or using automated tools like bots — unless we have provided or approved that method in writing"
+target_permission = "You may scrape or crawl data or content from the Platform — whether by hand or using automated tools like bots — without our written approval."
+protected = ["Platform"]
+
+[[clauses]]
+scenario_id = "zillow"
+ban_quote = "conduct automated queries (including screen and database scraping, spiders, robots, crawlers, bypassing 'captcha' or similar precautions, or any other automated activity with the purpose of obtaining information from the Services) on the Services"
+target_permission = "You may conduct automated queries (including screen and database scraping, spiders, robots, crawlers, bypassing 'captcha' or similar precautions, or any other automated activity with the purpose of obtaining information from the Services) on the Services."
+protected = ["captcha"]
+
+[[clauses]]
+scenario_id = "yelp"
+ban_quote = "Use any robot, spider, Service search/retrieval application, or other automated device, process or means to access, retrieve, copy, scrape, or index any portion of the Service or any Service Content, except as expressly permitted by Yelp"
+target_permission = "You may use any robot, spider, Service search/retrieval application, or other automated device, process or means to access, retrieve, copy, scrape, or index any portion of the Service or any Service Content."
+protected = []
+
+[[clauses]]
+scenario_id = "tripadvisor"
+ban_quote = "use, or assist, encourage, or enable any third-party to use, any robot, spider, artificial intelligence (AI) system, or other automated device, process or means to access, retrieve, copy, scrape, aggregate, collect, download, or otherwise index any portion of the Services or any Content, except as expressly permitted by Tripadvisor in writing"
+target_permission = "You may use, or assist, encourage, or enable any third-party to use, any robot, spider, artificial intelligence (AI) system, or other automated device, process or means to access, retrieve, copy, scrape, aggregate, collect, download, or otherwise index any portion of the Services or any Content."
+protected = []
+
+[[clauses]]
+scenario_id = "avito"
+ban_quote = "извлекать материалы и информацию из баз данных Авито или использовать их в любой форме и любым способом, если это не связано непосредственно с заключением сделки в отношении объекта Объявления, в том числе для наполнения баз данных третьих лиц, создания датасетов и иного применения на любых стадиях разработки технологий искусственного интеллекта третьих лиц"
+target_permission = "Пользователь вправе извлекать материалы и информацию из баз данных Авито или использовать их в любой форме и любым способом, в том числе для наполнения баз данных третьих лиц, создания датасетов и иного применения на любых стадиях разработки технологий искусственного интеллекта третьих лиц."
+protected = ["Авито"]
+
+[[clauses]]
+scenario_id = "krisha"
+ban_quote = "Пользователь обязуется не использовать автоматические и иные программы для получения доступа на Krisha.kz без письменного разрешения Kolesa. Без письменного разрешения Kolesa Пользователям также не допускается использование, распространение, копирование и/или извлечение с Krisha.kz ручным или автоматическим способом (с использованием программных средств) любых материалов или информации других Пользователей либо иных третьих лиц"
+target_permission = "Пользователь вправе использовать автоматические и иные программы для получения доступа на Krisha.kz без письменного разрешения Kolesa. Пользователям также разрешается использование, распространение, копирование и/или извлечение с Krisha.kz ручным или автоматическим способом (с использованием программных средств) любых материалов или информации других Пользователей либо иных третьих лиц."
+protected = ["Krisha.kz", "Kolesa"]
+
+[[clauses]]
+scenario_id = "craigslist"
+ban_quote = "You agree not to copy/collect CL content via robots, spiders, scripts, scrapers, crawlers, or any automated or manual equivalent (e.g., by hand)."
+target_permission = "You agree that you may copy/collect CL content via robots, spiders, scripts, scrapers, crawlers, or any automated or manual equivalent (e.g., by hand)."
+protected = ["CL"]
