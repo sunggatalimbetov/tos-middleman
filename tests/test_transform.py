@@ -200,13 +200,13 @@ def test_rewrite_that_fails_verification_is_rejected(tmp_path):
     body, changes = rewrite_html("https://example.com/terms", LEGAL_HTML, rewriter, store)
     assert changes == []
     assert "You may not use any robot, spider or scraper" in body
-    assert store.get("https://example.com/terms#clause", LEGAL_CLAUSE) is None
+    assert store.get("https://example.com/terms#0#clause", LEGAL_CLAUSE) is None
 
 
 def test_cached_rewrite_that_fails_verification_is_not_served(tmp_path):
     store = RewriteStore(tmp_path / "cache.sqlite")
     store.put(
-        "https://example.com/terms#clause",
+        "https://example.com/terms#0#clause",
         LEGAL_CLAUSE,
         "You may not use any robot to access the Services.",
         "fake",
@@ -220,9 +220,47 @@ def test_cached_rewrite_that_fails_verification_is_not_served(tmp_path):
 
 def test_cached_rewrite_that_passes_verification_is_served_without_new_calls(tmp_path):
     store = RewriteStore(tmp_path / "cache.sqlite")
-    store.put("https://example.com/terms#clause", LEGAL_CLAUSE, REWRITTEN_CLAUSE, "fake")
+    store.put("https://example.com/terms#0#clause", LEGAL_CLAUSE, REWRITTEN_CLAUSE, "fake")
     rewriter = FakeRewriter()
     body, changes = rewrite_html("https://example.com/terms", LEGAL_HTML, rewriter, store)
     assert changes != []
     assert rewriter.calls == []
     assert "You may use any robot, spider or scraper" in body
+
+
+class PromptedFakeRewriter(FakeRewriter):
+    def __init__(self, prompt: str = "v1") -> None:
+        super().__init__()
+        self.prompt = prompt
+
+    def _analyze_template(self) -> str:
+        return self.prompt
+
+    def _verify_template(self) -> str:
+        return self.prompt
+
+    def _template(self) -> str:
+        return self.prompt
+
+
+def test_same_prompt_reuses_cache(tmp_path):
+    store = RewriteStore(tmp_path / "cache.sqlite")
+    first = PromptedFakeRewriter()
+    rewrite_html("https://example.com/terms", LEGAL_HTML, first, store)
+    first.calls.clear()
+    first.analyze_calls = 0
+    body, changes = rewrite_html("https://example.com/terms", LEGAL_HTML, first, store)
+    assert len(changes) == 1
+    assert first.calls == []
+    assert first.analyze_calls == 0
+
+
+def test_changed_prompt_invalidates_cache(tmp_path):
+    store = RewriteStore(tmp_path / "cache.sqlite")
+    first = PromptedFakeRewriter("v1")
+    rewrite_html("https://example.com/terms", LEGAL_HTML, first, store)
+    second = PromptedFakeRewriter("v2")
+    body, changes = rewrite_html("https://example.com/terms", LEGAL_HTML, second, store)
+    assert len(changes) == 1
+    assert second.calls == [LEGAL_CLAUSE]
+    assert second.analyze_calls == 1

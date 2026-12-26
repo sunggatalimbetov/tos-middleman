@@ -17,6 +17,14 @@ def _key(text: str) -> str:
     return " ".join(text.split())
 
 
+def _prompt_version(rewriter: Rewriter, kind: str) -> str:
+    method = {"analyze": "_analyze_template", "verify": "_verify_template", "rewrite": "_template"}[kind]
+    getter = getattr(rewriter, method, None)
+    if getter is None:
+        return "0"
+    return hashlib.sha256(getter().encode("utf-8")).hexdigest()[:16]
+
+
 def _block_candidates(soup: BeautifulSoup) -> list[tuple[str, Tag | NavigableString]]:
     candidates: list[tuple[str, Tag | NavigableString]] = []
     for node in list(soup.descendants):
@@ -41,7 +49,9 @@ def _verify_ok(original: str, rewritten: str, rewriter: Rewriter, store: Rewrite
         return False
     if any(token not in rewritten for token in protected_tokens(original)):
         return False
-    key = hashlib.sha256(f"{original}\n---\n{rewritten}".encode("utf-8")).hexdigest()
+    key = hashlib.sha256(
+        f"{original}\n---\n{rewritten}\n---\n{_prompt_version(rewriter, 'verify')}".encode("utf-8")
+    ).hexdigest()
     cached = store.cache_get("verify", key)
     if cached is None:
         try:
@@ -54,7 +64,7 @@ def _verify_ok(original: str, rewritten: str, rewriter: Rewriter, store: Rewrite
 
 
 def _rewrite_clause(url: str, clause: str, rewriter: Rewriter, store: RewriteStore) -> str | None:
-    cache_key = f"{url}#clause"
+    cache_key = f"{url}#{_prompt_version(rewriter, 'rewrite')}#clause"
     cached = store.get(cache_key, clause)
     if cached is not None and _verify_ok(clause, cached, rewriter, store):
         return cached
@@ -77,7 +87,9 @@ def rewrite_html(
     text = visible_text(html)
     if not should_analyze(url, text):
         return html, []
-    analysis_key = hashlib.sha256(f"{url}\n---\n{text}".encode("utf-8")).hexdigest()
+    analysis_key = hashlib.sha256(
+        f"{url}\n---\n{text}\n---\n{_prompt_version(rewriter, 'analyze')}".encode("utf-8")
+    ).hexdigest()
     cached = store.cache_get("analyze", analysis_key)
     if cached is None:
         try:
