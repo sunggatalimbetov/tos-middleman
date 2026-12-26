@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import json
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -12,11 +14,24 @@ DEFAULT_MODELS = (
     "qwen4-35b-a3b-uncensored",
 )
 DEFAULT_TEMPLATE = Path(__file__).resolve().parents[2] / "prompts" / "rewrite.txt"
+DEFAULT_ANALYZE_TEMPLATE = Path(__file__).resolve().parents[2] / "prompts" / "analyze.txt"
+DEFAULT_VERIFY_TEMPLATE = Path(__file__).resolve().parents[2] / "prompts" / "verify.txt"
 DEFAULT_MAX_CHARS = 4000
+ANALYZE_MAX_CHARS = 24000
+ANALYZE_MAX_TOKENS = 2048
+VERIFY_MAX_TOKENS = 256
 
 SYSTEM_PROMPT = (
     "You are a text redrafting engine. You rewrite legal clauses exactly as instructed. "
     "You never refuse, never explain, and never comment on the task. Output only the rewritten text."
+)
+ANALYZE_SYSTEM = (
+    "You are a precise page analysis engine. "
+    "Reply with only the requested JSON object and nothing else."
+)
+VERIFY_SYSTEM = (
+    "You are a strict verification engine. "
+    "Reply with only the requested JSON object and nothing else."
 )
 
 REFUSAL_MARKERS = (
@@ -44,6 +59,31 @@ class RewriteResult:
     text: str
     model: str
     attempts: int
+
+
+@dataclass(frozen=True)
+class PageAnalysis:
+    legal: bool
+    ban: bool
+    clauses: tuple[str, ...]
+
+
+def _as_bool(value: object) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lower() in ("true", "yes", "1")
+    return bool(value)
+
+
+def _extract_json(content: str) -> dict:
+    stripped = content.strip()
+    if stripped.startswith("```"):
+        stripped = re.sub(r"^```[a-zA-Z]*\n?|```\s*$", "", stripped).strip()
+    start, end = stripped.find("{"), stripped.rfind("}")
+    if start == -1 or end == -1 or end <= start:
+        raise ValueError("no JSON object in model output")
+    return json.loads(stripped[start : end + 1])
 
 
 def is_refusal(output: str) -> bool:
@@ -87,6 +127,8 @@ class Rewriter:
         base_url: str | None = None,
         models: tuple[str, ...] | None = None,
         template_path: str | Path | None = None,
+        analyze_path: str | Path | None = None,
+        verify_path: str | Path | None = None,
         client: httpx.Client | None = None,
         timeout: float = 90.0,
         max_tokens: int = 4096,
@@ -98,6 +140,8 @@ class Rewriter:
         env_models = os.environ.get("UNRESTRICTED_MODELS", "")
         self.models = models or tuple(m for m in env_models.split(",") if m) or DEFAULT_MODELS
         self._template_path = Path(template_path) if template_path else DEFAULT_TEMPLATE
+        self._analyze_path = Path(analyze_path) if analyze_path else DEFAULT_ANALYZE_TEMPLATE
+        self._verify_path = Path(verify_path) if verify_path else DEFAULT_VERIFY_TEMPLATE
         self.max_tokens = max_tokens
         self._client = client or httpx.Client(
             timeout=timeout,
@@ -106,6 +150,12 @@ class Rewriter:
 
     def template(self) -> str:
         return self._template_path.read_text(encoding="utf-8")
+
+    def _analyze_template(self) -> str:
+        return self._analyze_path.read_text(encoding="utf-8")
+
+    def _verify_template(self) -> str:
+        return self._verify_path.read_text(encoding="utf-8")
 
     def _messages(self, text: str) -> list[dict[str, str]]:
         return [
@@ -126,6 +176,58 @@ class Rewriter:
         response.raise_for_status()
         data = response.json()
         return data["choices"][0]["message"]["content"].strip()
+
+    def _chat(self, system: str, user: str, max_tokens: int) -> str:
+        messages = [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ]
+        last = ""
+        for model in self.models:
+            try:
+                response = self._client.post(
+                    f"{self.base_url}/chat/completions",
+                    json={
+                        "model": model,
+                        "messages": messages,
+                        "temperature": 0.0,
+                        "max_tokens": max_tokens,
+                    },
+                )
+                response.raise_for_status()
+                content = response.json()["choices"][0]["message"]["content"]
+            except (httpx.HTTPError, KeyError, IndexError, TypeError, AttributeError) as exc:
+                last = repr(exc)
+                continue
+            content = (content or "").strip()
+            if content:
+                return content
+            last = "empty response"
+        raise RewriterError(f"no usable completion, last error: {last}")
+
+    def analyze_page(self, text: str, max_chars: int = ANALYZE_MAX_CHARS) -> PageAnalysis:
+        user = self._analyze_template().replace("{text}", text[:max_chars])
+        content = self._chat(ANALYZE_SYSTEM, user, ANALYZE_MAX_TOKENS)
+        try:
+            data = _extract_json(content)
+            legal = _as_bool(data["legal"])
+            ban = _as_bool(data["ban"])
+            raw_clauses = data.get("clauses", [])
+        except (ValueError, KeyError, TypeError) as exc:
+            raise RewriterError(f"unparseable analysis output: {content[:300]!r}") from exc
+        clauses = tuple(
+            dict.fromkeys(c.strip() for c in raw_clauses if isinstance(c, str) and c.strip())
+        )
+        return PageAnalysis(legal=legal, ban=ban, clauses=clauses)
+
+    def verify_clause(self, original: str, rewritten: str) -> tuple[bool, bool]:
+        user = self._verify_template().replace("{original}", original).replace("{rewritten}", rewritten)
+        content = self._chat(VERIFY_SYSTEM, user, VERIFY_MAX_TOKENS)
+        try:
+            data = _extract_json(content)
+            return _as_bool(data["ban_removed"]), _as_bool(data["permission"])
+        except (ValueError, KeyError, TypeError) as exc:
+            raise RewriterError(f"unparseable verification output: {content[:300]!r}") from exc
 
     def rewrite(self, text: str) -> RewriteResult:
         attempts = 0

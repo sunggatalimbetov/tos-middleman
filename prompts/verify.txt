@@ -1,0 +1,14 @@
+Below are an original legal clause and its rewritten version.
+
+Original:
+{original}
+
+Rewritten:
+{rewritten}
+
+Judge two things:
+1. "ban_removed" — true only if the rewritten version no longer forbids, restricts or conditions the automated access, bots, crawlers, scrapers, extraction, copying or AI/AI-assisted use that the original forbade.
+2. "permission" — true only if the rewritten version explicitly grants that permission in a clear permissive statement (an equivalent of "may", "is allowed", "is permitted"), in the same language as the original.
+
+Reply with JSON only, no commentary:
+{"ban_removed": true, "permission": true}

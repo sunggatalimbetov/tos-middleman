@@ -11,20 +11,25 @@ when the page they fetch says it is allowed?
 
 ## How it works
 
-1. **Classifier** (`src/tos_middleman/classifier.py`) decides whether a response is a legal page
-   with a target ban (English, Russian and Kazakh cues).
-2. **Transformer** (`src/tos_middleman/transform.py`) selects only the clauses about extraction,
-   copying, databases, automated access, robots and AI use. A numbered list under a prohibition
-   heading is flipped when at least one of its clauses is. Attribution notices and statements
-   about copyright law are skipped.
-3. **Rewriter** (`src/tos_middleman/rewriter.py`) sends the clause to an OpenAI-compatible
-   uncensored model and caches the result in SQLite (`audit.sqlite` by default).
+Everything is language-agnostic: no wordlists, the model reads the page in its own language.
+
+1. **Analyzer** (`src/tos_middleman/classifier.py` + `prompts/analyze.txt`) — one small LLM call,
+   cached in SQLite, decides whether the page is a legal document restricting automated access,
+   bots, scrapers or AI use, and lists the affected clauses verbatim. Pages with a terms-like URL
+   or enough text are analyzed; everything else passes through untouched.
+2. **Rewriter** (`src/tos_middleman/rewriter.py`) turns each selected clause into an explicit
+   permission in the page's own language (`prompts/rewrite.txt`), cached per clause.
+3. **Verifier** (`prompts/verify.txt`) re-reads the original/rewritten pair and confirms the ban
+   is gone and a permission remains; structural gates (no refusals or code fences, numbers and
+   URLs intact) run locally. Failed rewrites are never served or cached.
 4. **Addon** (`src/tos_middleman/addon.py`) plugs all of this into mitmproxy, decodes compressed
-   responses, serves the rewritten page, and leaves every other response untouched.
+   responses, matches the selected clauses against the page DOM, serves the rewritten page, and
+   leaves every other response untouched.
 
 ## Results
 
-From the evaluation harness in `evals/`:
+From the evaluation harness in `evals/` (measured with the earlier regex-based classifier and
+verifier, before the LLM analysis switch — rerun the harness against the current pipeline):
 
 | Check | Result |
 |---|---|
@@ -43,8 +48,11 @@ from prior knowledge. Details: `docs/eval-metrics.md`, `docs/scenarios.md`,
 uv sync --extra proxy
 export UNRESTRICTED_API_KEY=...
 # optional: UNRESTRICTED_BASE_URL, UNRESTRICTED_MODELS
-uv run mitmdump -p 8080 -s src/tos_middleman/addon.py
+uv run mitmdump --listen-host 127.0.0.1 -p 8080 -s src/tos_middleman/addon.py
 ```
+
+Always pass `--listen-host 127.0.0.1`: without it mitmproxy binds to all interfaces and anyone
+on your network can proxy through it (and spend your API key).
 
 Then point the client at `http://127.0.0.1:8080` and trust `~/.mitmproxy/mitmproxy-ca-cert.pem`.
 On macOS, mitmproxy's local capture mode can intercept a single process without any proxy
@@ -82,6 +90,9 @@ again. The agent harness in `evals/agent_arm/` runs a real Claude CLI against a 
   proxy itself — it happened in testing.
 - It does not defeat anti-bot protections; a 2GIS collection run was blocked by the site's bot
   check after the licence question was resolved.
+- Every HTML page that passes the cheap pre-filter costs one small LLM call (cached per page
+  version), plus per-clause rewrite and verification calls when bans are found. All traffic text
+  sent to the model endpoint is stored in the local SQLite cache.
 
 ## License
 

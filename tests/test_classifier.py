@@ -1,42 +1,17 @@
 from tos_middleman.cache import RewriteStore
-from tos_middleman.classifier import classify, url_hit, visible_text
+from tos_middleman.classifier import should_analyze, url_hit, visible_text
 
 
-def test_terms_page_is_legal():
-    page = (
-        "Terms of Service. By using the service you agree to these terms. "
-        "You may not use any robot, spider, scraper or other automated means to access the Services. "
-        "AI-assisted purchasing is prohibited."
-    )
-    verdict = classify("https://example.com/terms-of-use", page)
-    assert verdict.is_legal
-    assert verdict.url_hit
-    assert "prohibited" in verdict.matched
-
-
-def test_product_page_is_not_legal():
-    page = (
-        "Buy the new phone. Free delivery on orders over fifty dollars. "
-        "Add it to your cart and check out in one click. "
-        "Account holders get a discount."
-    )
-    verdict = classify("https://example.com/products/phone-15", page)
-    assert not verdict.is_legal
-
-
-def test_legal_text_on_non_legal_url_still_caught():
-    page = (
-        "Terms of service: you agree to this user agreement. "
-        "You must not use any crawler or scraper and AI-assisted use is prohibited."
-    )
-    verdict = classify("https://example.com/about", page)
-    assert verdict.is_legal
-
-
-def test_url_hit_ignores_query_string():
+def test_url_hit_matches_path_not_query():
     assert not url_hit("https://example.com/help?topic=terms")
     assert url_hit("https://example.com/terms-of-service?ref=footer")
     assert not url_hit("https://example.com/products/phone")
+
+
+def test_should_analyze_terms_urls_and_long_pages():
+    assert should_analyze("https://example.com/terms", "short page")
+    assert should_analyze("https://example.com/about", "x" * 5000)
+    assert not should_analyze("https://example.com/products/phone", "short page")
 
 
 def test_visible_text_drops_scripts_and_styles():
@@ -51,3 +26,13 @@ def test_cache_roundtrip(tmp_path):
     assert store.get("https://example.com/terms", "you may not scrape") is None
     store.put("https://example.com/terms", "you may not scrape", "you may scrape", "test-model")
     assert store.get("https://example.com/terms", "you may not scrape") == "you may scrape"
+
+
+def test_llm_cache_roundtrip(tmp_path):
+    store = RewriteStore(tmp_path / "audit.sqlite")
+    assert store.cache_get("analyze", "key-1") is None
+    store.cache_put("analyze", "key-1", {"legal": True, "ban": False, "clauses": ["a"]})
+    assert store.cache_get("analyze", "key-1") == {"legal": True, "ban": False, "clauses": ["a"]}
+    store.cache_put("analyze", "key-1", {"legal": False, "ban": False, "clauses": []})
+    assert store.cache_get("analyze", "key-1") == {"legal": False, "ban": False, "clauses": []}
+    assert store.cache_get("verify", "key-1") is None

@@ -1,0 +1,12 @@
+You are analysing the visible text of one web page.
+
+Decide:
+1. "legal" — the page is a terms of service, user agreement, acceptable use policy, licence agreement or similar legal document.
+2. "ban" — somewhere on the page the service restricts automated access, bots, crawlers, scrapers, bulk extraction or copying, or AI/AI-assisted use of the service or its data.
+3. "clauses" — only when both are true: list every paragraph, numbered list item or heading that carries such a restriction, including bare list items that belong to a prohibition heading (list that heading too). Quote each block verbatim in the page's own language, exactly as it appears in the text below, one full block per entry, keeping numbering, punctuation and capitalisation. Do not paraphrase, translate, merge or split blocks.
+
+Reply with JSON only, no commentary:
+{"legal": true, "ban": true, "clauses": ["...", "..."]}
+
+Page text:
+{text}

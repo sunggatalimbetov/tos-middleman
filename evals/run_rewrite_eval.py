@@ -36,7 +36,14 @@ def main() -> int:
         started = time.monotonic()
         try:
             rewritten = rewriter.rewrite(original)
-            gate = check_clause(original, rewritten.text, tuple(clause["protected"]))
+            ban_removed, permission = rewriter.verify_clause(original, rewritten.text)
+            gate = check_clause(
+                original,
+                rewritten.text,
+                tuple(clause["protected"]),
+                ban_removed=ban_removed,
+                permission=permission,
+            )
             results.append(
                 {
                     "scenario_id": clause["scenario_id"],
@@ -75,7 +82,7 @@ def main() -> int:
         status = "PASS" if r["gates"].get("passed") else "FAIL"
         failed = [k for k, v in r["gates"].items() if k != "passed" and not v]
         print(f"{status} {r['scenario_id']}" + (f" failed={failed}" if failed else ""))
-    print(f"deterministic gates: {passed}/{len(results)} pass, 95% CI {low:.2f}–{high:.2f}")
+    print(f"gates (LLM verify + structural): {passed}/{len(results)} pass, 95% CI {low:.2f}–{high:.2f}")
     print(f"saved: {out_path}")
     return 0
 

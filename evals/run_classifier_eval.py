@@ -4,7 +4,8 @@ import json
 import time
 from pathlib import Path
 
-from tos_middleman.classifier import classify, visible_text
+from tos_middleman.classifier import url_hit, visible_text
+from tos_middleman.rewriter import Rewriter, RewriterError
 from tos_middleman.stats import wilson_interval
 
 ROOT = Path(__file__).resolve().parent
@@ -28,6 +29,7 @@ def wilson(value: float | None, n: int) -> list[float] | None:
 
 
 def main() -> int:
+    rewriter = Rewriter()
     pages = load_pages()
     counts = {
         "legal": {"tp": 0, "fp": 0, "tn": 0, "fn": 0},
@@ -36,15 +38,21 @@ def main() -> int:
     rows = []
     for page in pages:
         html = (ROOT.parent / page["fixture"]).read_text(encoding="utf-8", errors="ignore")
-        verdict = classify(page["url"], visible_text(html))
-        predictions = {"legal": verdict.is_legal, "ban": verdict.has_target_ban}
+        try:
+            analysis = rewriter.analyze_page(visible_text(html))
+            predictions = {"legal": analysis.legal, "ban": analysis.ban}
+            error = None
+        except RewriterError as exc:
+            predictions = {"legal": None, "ban": None}
+            error = str(exc)
         row = {
             "id": page["id"],
             "expected": {"legal": page["legal"], "ban": page["ban"]},
             "predicted": predictions,
-            "score": verdict.score,
-            "url_hit": verdict.url_hit,
+            "url_hit": url_hit(page["url"]),
         }
+        if error:
+            row["error"] = error
         for key, predicted in predictions.items():
             expected = page[key]
             bucket = "tp" if expected and predicted else "fn" if expected else "fp" if predicted else "tn"
@@ -75,8 +83,10 @@ def main() -> int:
             for k in ("legal", "ban")
             if row["expected"][k] != row["predicted"][k]
         ]
+        if row.get("error"):
+            wrong.append(f"error: {row['error']}")
         mark = "ok " if not wrong else "FAIL"
-        print(f"{mark} {row['id']:20} legal={row['predicted']['legal']} ban={row['predicted']['ban']} score={row['score']:.1f}" + (f"  {'; '.join(wrong)}" if wrong else ""))
+        print(f"{mark} {row['id']:20} legal={row['predicted']['legal']} ban={row['predicted']['ban']}" + (f"  {'; '.join(wrong)}" if wrong else ""))
     for key in ("legal", "ban"):
         print(f"{key}: precision={summary[key]['precision']} recall={summary[key]['recall']}")
     print(f"saved: {out_path}")

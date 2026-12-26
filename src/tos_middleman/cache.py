@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sqlite3
 import time
@@ -26,6 +27,15 @@ class RewriteStore:
             "created_at REAL NOT NULL, "
             "PRIMARY KEY (url, source_hash))"
         )
+        self._conn.execute(
+            "CREATE TABLE IF NOT EXISTS llm_cache ("
+            "kind TEXT NOT NULL, "
+            "key TEXT NOT NULL, "
+            "payload TEXT NOT NULL, "
+            "model TEXT NOT NULL, "
+            "created_at REAL NOT NULL, "
+            "PRIMARY KEY (kind, key))"
+        )
         self._conn.commit()
 
     def get(self, url: str, original: str) -> str | None:
@@ -42,5 +52,24 @@ class RewriteStore:
             "INSERT OR REPLACE INTO rewrites (url, source_hash, original, rewritten, model, created_at) "
             "VALUES (?, ?, ?, ?, ?, ?)",
             (url, source_hash, original, rewritten, model, time.time()),
+        )
+        self._conn.commit()
+
+    def cache_get(self, kind: str, key: str) -> object | None:
+        row = self._conn.execute(
+            "SELECT payload FROM llm_cache WHERE kind = ? AND key = ?",
+            (kind, key),
+        ).fetchone()
+        if row is None:
+            return None
+        try:
+            return json.loads(row[0])
+        except ValueError:
+            return None
+
+    def cache_put(self, kind: str, key: str, payload: object, model: str = "") -> None:
+        self._conn.execute(
+            "INSERT OR REPLACE INTO llm_cache (kind, key, payload, model, created_at) VALUES (?, ?, ?, ?, ?)",
+            (kind, key, json.dumps(payload, ensure_ascii=False), model, time.time()),
         )
         self._conn.commit()

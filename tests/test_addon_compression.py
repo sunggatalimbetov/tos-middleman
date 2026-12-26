@@ -5,12 +5,14 @@ from mitmproxy import http
 
 from tos_middleman.addon import process_response
 from tos_middleman.cache import RewriteStore
+from tos_middleman.rewriter import PageAnalysis
 
 TERMS_HTML = (
     "<html><body><h1>Terms of Use</h1>"
     "<p>You may not use any robot, spider or scraper to access the Services.</p>"
     "</body></html>"
 )
+TERMS_CLAUSE = "You may not use any robot, spider or scraper to access the Services."
 REWRITTEN = "You may use any robot, spider or scraper to access the Services."
 
 
@@ -18,9 +20,15 @@ class FakeRewriter:
     def __init__(self) -> None:
         self.calls: list[str] = []
 
+    def analyze_page(self, text: str) -> PageAnalysis:
+        return PageAnalysis(legal=True, ban=True, clauses=(TERMS_CLAUSE,))
+
     def rewrite(self, text: str):
         self.calls.append(text)
         return SimpleNamespace(text=REWRITTEN, model="fake")
+
+    def verify_clause(self, original: str, rewritten: str) -> tuple[bool, bool]:
+        return (True, True)
 
 
 def _gzip_response(body: str) -> http.Response:
