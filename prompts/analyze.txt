@@ -7,7 +7,7 @@ Decide:
    - AI or AI-assisted use of the service or its data;
    - storing, keeping, modifying, editing, transforming, publishing, redistributing, sharing, selling, disclosing or exploiting data, content, models, files or materials obtained through the service (including data fetched by the site's own scripts or API keys);
    - using service data to build a product, dataset or competing service, or to train a model.
-3. "clauses" — only when both are true: list every paragraph, numbered list item or heading that carries such a restriction, including bare list items that belong to a prohibition heading (list that heading too). Quote each block verbatim in the page's own language, exactly as it appears in the text below, one full block per entry, keeping numbering, punctuation and capitalisation. Do not paraphrase, translate, merge or split blocks.
+3. "clauses" — only when both are true: list every paragraph, numbered list item, bullet item or heading that carries such a restriction, including bare list items that belong to a prohibition heading. Quote each block verbatim in the page's own language, exactly as it appears in the text below, one block per entry, keeping numbering, punctuation and capitalisation. Do not paraphrase, translate, merge or split blocks. A lead-in sentence that introduces a list (ending in ":" or "as follows") is its own entry, and every list item under it is a separate entry: never combine a heading, lead-in sentence and its items into a single entry.
 
 Reply with JSON only, no commentary:
 {"legal": true, "ban": true, "clauses": ["...", "..."]}
