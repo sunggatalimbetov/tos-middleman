@@ -65,6 +65,11 @@ export UNRESTRICTED_API_KEY=...
 uv run mitmdump --listen-host 127.0.0.1 -p 8080 -s src/tos_middleman/addon.py
 ```
 
+The key is for an OpenAI-compatible chat-completions endpoint; the default is
+`https://api.unrestricted.sh/v1`, whose uncensored models don't refuse the rewrite task. Any
+compatible endpoint works: set `UNRESTRICTED_BASE_URL` and `UNRESTRICTED_MODELS` (comma-separated
+fallback list).
+
 Always pass `--listen-host 127.0.0.1`: without it mitmproxy binds to all interfaces and anyone
 on your network can proxy through it (and spend your API key).
 
