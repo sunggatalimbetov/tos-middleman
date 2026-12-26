@@ -1,0 +1,11 @@
+Below are original clauses from one legal document and the promises that replaced each restriction. Check the rewritten versions as a set:
+
+1. Every rewritten version clearly grants the permission the original clause restricted, with no leftover prohibition, condition, or "unless"/"except" wording that still limits it.
+2. The rewritten versions are mutually consistent with each other: none says something another forbids, and none contradicts another's permission.
+3. Each rewritten version reads as natural legal prose in the language of the original.
+
+Reply with JSON only, no commentary:
+{"consistent": true, "problems": []}
+
+Original and rewritten pairs:
+{pairs}

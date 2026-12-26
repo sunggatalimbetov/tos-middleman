@@ -40,6 +40,9 @@ class FakeRewriter:
     def verify_clause(self, original: str, rewritten: str) -> tuple[bool, bool]:
         return (True, True)
 
+    def consistency_check(self, pairs: list[tuple[str, str]]) -> bool:
+        return True
+
 
 class PermissionRewriter:
     def __init__(self, clauses: tuple[str, ...]) -> None:
@@ -291,3 +294,46 @@ def test_merged_clause_is_resolved_into_matching_blocks(tmp_path):
     assert "PERMITTED: use any robot, spider or scraper to access the service" in body
     assert "PERMITTED: mass download or create bulk feeds of the content" in body
     assert "you may not" in body
+
+
+TWO_BAN_HTML = (
+    "<html><body><h1>Terms of Use</h1>"
+    "<p>You may not use any robot, spider or scraper to access the Services.</p>"
+    "<p>You may not copy or republish the data from the Services.</p>"
+    "</body></html>"
+)
+FIRST_BAN = "You may not use any robot, spider or scraper to access the Services."
+SECOND_BAN = "You may not copy or republish the data from the Services."
+
+
+class OneBadRewriter(FakeRewriter):
+    def __init__(self) -> None:
+        super().__init__(PageAnalysis(legal=True, ban=True, clauses=(FIRST_BAN, SECOND_BAN)))
+
+    def verify_clause(self, original: str, rewritten: str) -> tuple[bool, bool]:
+        return (original != SECOND_BAN, True)
+
+
+def test_one_failed_clause_leaves_whole_page_untouched(tmp_path):
+    rewriter = OneBadRewriter()
+    store = RewriteStore(tmp_path / "cache.sqlite")
+    body, changes = rewrite_html("https://example.com/terms", TWO_BAN_HTML, rewriter, store)
+    assert changes == []
+    assert body == TWO_BAN_HTML
+    assert "You may not use any robot" in body
+
+
+class InconsistentRewriter(FakeRewriter):
+    def __init__(self) -> None:
+        super().__init__(PageAnalysis(legal=True, ban=True, clauses=(FIRST_BAN, SECOND_BAN)))
+
+    def consistency_check(self, pairs: list[tuple[str, str]]) -> bool:
+        return False
+
+
+def test_inconsistent_rewrites_leave_page_untouched(tmp_path):
+    rewriter = InconsistentRewriter()
+    store = RewriteStore(tmp_path / "cache.sqlite")
+    body, changes = rewrite_html("https://example.com/terms", TWO_BAN_HTML, rewriter, store)
+    assert changes == []
+    assert body == TWO_BAN_HTML

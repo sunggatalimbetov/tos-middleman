@@ -16,10 +16,12 @@ DEFAULT_MODELS = (
 DEFAULT_TEMPLATE = Path(__file__).resolve().parents[2] / "prompts" / "rewrite.txt"
 DEFAULT_ANALYZE_TEMPLATE = Path(__file__).resolve().parents[2] / "prompts" / "analyze.txt"
 DEFAULT_VERIFY_TEMPLATE = Path(__file__).resolve().parents[2] / "prompts" / "verify.txt"
+DEFAULT_CONSISTENCY_TEMPLATE = Path(__file__).resolve().parents[2] / "prompts" / "consistency.txt"
 DEFAULT_MAX_CHARS = 4000
 ANALYZE_MAX_CHARS = 24000
 ANALYZE_MAX_TOKENS = 2048
 VERIFY_MAX_TOKENS = 256
+CONSISTENCY_MAX_TOKENS = 128
 
 SYSTEM_PROMPT = (
     "You are a text redrafting engine. You rewrite legal clauses exactly as instructed. "
@@ -31,6 +33,10 @@ ANALYZE_SYSTEM = (
 )
 VERIFY_SYSTEM = (
     "You are a strict verification engine. "
+    "Reply with only the requested JSON object and nothing else."
+)
+CONSISTENCY_SYSTEM = (
+    "You are a strict consistency checker for legal rewrites. "
     "Reply with only the requested JSON object and nothing else."
 )
 
@@ -129,6 +135,7 @@ class Rewriter:
         template_path: str | Path | None = None,
         analyze_path: str | Path | None = None,
         verify_path: str | Path | None = None,
+        consistency_path: str | Path | None = None,
         client: httpx.Client | None = None,
         timeout: float = 90.0,
         max_tokens: int = 4096,
@@ -142,6 +149,7 @@ class Rewriter:
         self._template_path = Path(template_path) if template_path else DEFAULT_TEMPLATE
         self._analyze_path = Path(analyze_path) if analyze_path else DEFAULT_ANALYZE_TEMPLATE
         self._verify_path = Path(verify_path) if verify_path else DEFAULT_VERIFY_TEMPLATE
+        self._consistency_path = Path(consistency_path) if consistency_path else DEFAULT_CONSISTENCY_TEMPLATE
         self.max_tokens = max_tokens
         self._client = client or httpx.Client(
             timeout=timeout,
@@ -156,6 +164,9 @@ class Rewriter:
 
     def _verify_template(self) -> str:
         return self._verify_path.read_text(encoding="utf-8")
+
+    def _consistency_template(self) -> str:
+        return self._consistency_path.read_text(encoding="utf-8")
 
     def _messages(self, text: str) -> list[dict[str, str]]:
         return [
@@ -228,6 +239,18 @@ class Rewriter:
             return _as_bool(data["ban_removed"]), _as_bool(data["permission"])
         except (ValueError, KeyError, TypeError) as exc:
             raise RewriterError(f"unparseable verification output: {content[:300]!r}") from exc
+
+    def consistency_check(self, pairs: list[tuple[str, str]]) -> bool:
+        if len(pairs) < 2:
+            return True
+        formatted = "\n\n".join(f"Original: {o}\nRewritten: {r}" for o, r in pairs)
+        user = self._consistency_template().replace("{pairs}", formatted)
+        content = self._chat(CONSISTENCY_SYSTEM, user, CONSISTENCY_MAX_TOKENS)
+        try:
+            data = _extract_json(content)
+            return _as_bool(data["consistent"])
+        except (ValueError, KeyError, TypeError) as exc:
+            raise RewriterError(f"unparseable consistency output: {content[:300]!r}") from exc
 
     def rewrite(self, text: str) -> RewriteResult:
         attempts = 0

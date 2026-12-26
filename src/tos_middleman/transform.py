@@ -19,7 +19,12 @@ def _key(text: str) -> str:
 
 
 def _prompt_version(rewriter: Rewriter, kind: str) -> str:
-    method = {"analyze": "_analyze_template", "verify": "_verify_template", "rewrite": "_template"}[kind]
+    method = {
+        "analyze": "_analyze_template",
+        "verify": "_verify_template",
+        "rewrite": "_template",
+        "consistency": "_consistency_template",
+    }[kind]
     getter = getattr(rewriter, method, None)
     if getter is None:
         return "0"
@@ -107,6 +112,31 @@ def _rewrite_clause(url: str, clause: str, rewriter: Rewriter, store: RewriteSto
     return result.text
 
 
+def _consistent(
+    url: str,
+    rewritten_by_clause: dict[str, str],
+    rewriter: Rewriter,
+    store: RewriteStore,
+) -> bool:
+    pairs = sorted(rewritten_by_clause.items())
+    body = "\n---\n".join(f"{o}\n=>\n{r}" for o, r in pairs)
+    key = hashlib.sha256(
+        f"{url}\n---\n{body}\n---\n{_prompt_version(rewriter, 'consistency')}".encode("utf-8")
+    ).hexdigest()
+    cached = store.cache_get("consistency", key)
+    if cached is None:
+        checker = getattr(rewriter, "consistency_check", None)
+        if checker is None:
+            return True
+        try:
+            consistent = checker(pairs)
+        except RewriterError:
+            return False
+        cached = {"consistent": bool(consistent)}
+        store.cache_put("consistency", key, cached)
+    return bool(cached["consistent"])
+
+
 def rewrite_html(
     url: str,
     html: str,
@@ -138,9 +168,12 @@ def rewrite_html(
     rewritten_by_clause: dict[str, str] = {}
     for block_text in selected:
         rewritten = _rewrite_clause(url, block_text, rewriter, store)
-        if rewritten is not None:
-            rewritten_by_clause[block_text] = rewritten
+        if rewritten is None:
+            return html, []
+        rewritten_by_clause[block_text] = rewritten
     if not rewritten_by_clause:
+        return html, []
+    if len(rewritten_by_clause) > 1 and not _consistent(url, rewritten_by_clause, rewriter, store):
         return html, []
     changes: list[dict[str, str]] = []
     applied: set[int] = set()
