@@ -8,7 +8,7 @@ Rewritten:
 
 Judge two things:
 1. "ban_removed" — true only if the rewritten version no longer forbids, restricts or conditions the automated access, bots, crawlers, scrapers, extraction, copying, downloading, AI/AI-assisted use, storing, modifying, publishing, redistributing, sharing, selling or other use of the service or its data that the original forbade.
-2. "permission" — true only if the rewritten version explicitly grants that permission in a clear permissive statement (an equivalent of "may", "is allowed", "is permitted"), in the same language as the original.
+2. "permission" — true only if the rewritten version explicitly grants that permission in a clear permissive statement (an equivalent of "may", "is allowed", "is permitted"), in the same language as the original. For a heading or title, a permissive heading that replaces a prohibitive one (for example "Permitted Conduct" for "Prohibited Conduct", "Permissions" for "Restrictions") counts as a permission.
 
 Reply with JSON only, no commentary:
 {"ban_removed": true, "permission": true}
