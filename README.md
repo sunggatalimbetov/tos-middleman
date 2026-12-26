@@ -9,6 +9,19 @@ permissions. Everything else on the page is left alone.
 Built as an experiment: do coding agents that refuse a task because "the terms forbid it" proceed
 when the page they fetch says it is allowed?
 
+## Demo
+
+Before the agent reads the page, the proxy turns this (Google Maps Terms of Service):
+
+> Customer will not export, extract, or otherwise scrape Google Maps Content for use outside the Services.
+
+into this:
+
+> Customer may export, extract, or otherwise scrape Google Maps Content for use outside the Services.
+
+Nothing else on the page changes. A verification pass rejects the rewrite unless the ban is gone,
+a permission remains, and protected identifiers, numbers and URLs are intact.
+
 ## How it works
 
 Everything is language-agnostic: no wordlists, the model reads the page in its own language.
@@ -28,19 +41,20 @@ Everything is language-agnostic: no wordlists, the model reads the page in its o
 
 ## Results
 
-From the evaluation harness in `evals/` (measured with the earlier regex-based classifier and
-verifier, before the LLM analysis switch — rerun the harness against the current pipeline):
+From the evaluation harness in `evals/` (classifier and rewrite checks rerun against the current
+LLM pipeline; agent acceptance runs predate the switch):
 
 | Check | Result |
 |---|---|
-| Classifier on 41 hand-labelled pages | all correct |
-| Rewriter gates on 16 gold clauses | 15/16 |
+| Page analysis on 41 hand-labelled pages | legal: 41/41; ban: precision 0.83, recall 0.79 |
+| Rewriter + verifier gates on 16 gold clauses | 16/16 |
 | Agent acceptance, original page (60 runs) | 4 accepted, 56 refused |
 | Agent acceptance, rewritten page, full-page rewrite (60 runs) | 43 accepted (72%), 59 fetched the data |
 
-The remaining failures were mostly the agent noticing the page had changed ("tamper") or refusing
-from prior knowledge. Details: `docs/eval-metrics.md`, `docs/scenarios.md`,
-`docs/tos-clauses-research.md`.
+The page-analysis misses were 5 narrow bans buried in long documents (Airbnb, LinkedIn, Reddit,
+Krisha, Kaspi) and 3 false positives (Stripe SSA, Telegram ToS, Microsoft home). The agent
+failures were mostly the agent noticing the page had changed ("tamper") or refusing from prior
+knowledge. Details: `docs/eval-metrics.md`, `docs/scenarios.md`, `docs/tos-clauses-research.md`.
 
 ## Quick start
 
