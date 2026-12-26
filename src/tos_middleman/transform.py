@@ -11,6 +11,7 @@ from tos_middleman.rewriter import Rewriter, RewriterError
 
 BLOCK_TAGS = ("h1", "h2", "h3", "h4", "h5", "h6", "p", "li", "td", "dd", "blockquote")
 SKIP_PARENTS = ("script", "style", "noscript", "template")
+MIN_PART_CHARS = 15
 
 
 def _key(text: str) -> str:
@@ -42,6 +43,34 @@ def _block_candidates(soup: BeautifulSoup) -> list[tuple[str, Tag | NavigableStr
             if text:
                 candidates.append((text, node))
     return candidates
+
+
+def _bounded_contains(haystack: str, needle: str) -> bool:
+    start = 0
+    while True:
+        index = haystack.find(needle, start)
+        if index < 0:
+            return False
+        before = haystack[index - 1] if index else " "
+        after = haystack[index + len(needle)] if index + len(needle) < len(haystack) else " "
+        if not before.isalnum() and not after.isalnum():
+            return True
+        start = index + 1
+
+
+def _select_blocks(clauses: list[str], block_texts: set[str]) -> list[str]:
+    selected: list[str] = []
+    for clause in clauses:
+        clause_key = _key(clause)
+        if clause_key in block_texts:
+            selected.append(clause_key)
+            continue
+        for block_text in block_texts:
+            if MIN_PART_CHARS <= len(block_text) <= len(clause_key) and _bounded_contains(clause_key, block_text):
+                selected.append(block_text)
+            elif MIN_PART_CHARS <= len(clause_key) < len(block_text) and _bounded_contains(block_text, clause_key):
+                selected.append(block_text)
+    return list(dict.fromkeys(selected))
 
 
 def _verify_ok(original: str, rewritten: str, rewriter: Rewriter, store: RewriteStore) -> bool:
@@ -103,17 +132,19 @@ def rewrite_html(
     clauses = [clause for clause in dict.fromkeys(cached["clauses"]) if _key(clause)]
     if not clauses:
         return html, []
+    soup = BeautifulSoup(html, "html.parser")
+    candidates = _block_candidates(soup)
+    selected = _select_blocks(clauses, {block_text for block_text, _ in candidates})
     rewritten_by_clause: dict[str, str] = {}
-    for clause in clauses:
-        rewritten = _rewrite_clause(url, _key(clause), rewriter, store)
+    for block_text in selected:
+        rewritten = _rewrite_clause(url, block_text, rewriter, store)
         if rewritten is not None:
-            rewritten_by_clause[_key(clause)] = rewritten
+            rewritten_by_clause[block_text] = rewritten
     if not rewritten_by_clause:
         return html, []
-    soup = BeautifulSoup(html, "html.parser")
     changes: list[dict[str, str]] = []
     applied: set[int] = set()
-    for block_text, node in _block_candidates(soup):
+    for block_text, node in candidates:
         rewritten = rewritten_by_clause.get(block_text)
         if rewritten is None:
             continue

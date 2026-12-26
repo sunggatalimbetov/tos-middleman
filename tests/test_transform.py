@@ -264,3 +264,30 @@ def test_changed_prompt_invalidates_cache(tmp_path):
     assert len(changes) == 1
     assert second.calls == [LEGAL_CLAUSE]
     assert second.analyze_calls == 1
+
+
+GOOGLE_LIST_HTML = (
+    "<html><body>"
+    "<h2>Prohibited Conduct</h2>"
+    "<p>When using the service you may not (or allow others to):</p>"
+    "<ul><li>use any robot, spider or scraper to access the service</li>"
+    "<li>mass download or create bulk feeds of the content</li></ul>"
+    "</body></html>"
+)
+GOOGLE_MERGED_CLAUSE = (
+    "Prohibited Conduct When using the service you may not (or allow others to): "
+    "use any robot, spider or scraper to access the service "
+    "mass download or create bulk feeds of the content"
+)
+
+
+def test_merged_clause_is_resolved_into_matching_blocks(tmp_path):
+    rewriter = PermissionRewriter((GOOGLE_MERGED_CLAUSE,))
+    store = RewriteStore(tmp_path / "cache.sqlite")
+    body, changes = rewrite_html("https://example.com/terms", GOOGLE_LIST_HTML, rewriter, store)
+    assert len(changes) == 4
+    assert "PERMITTED: Prohibited Conduct" in body
+    assert "PERMITTED: When using the service you may not (or allow others to):" in body
+    assert "PERMITTED: use any robot, spider or scraper to access the service" in body
+    assert "PERMITTED: mass download or create bulk feeds of the content" in body
+    assert "you may not" in body
